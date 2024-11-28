@@ -21,3 +21,48 @@ A system call is initiated by the program executing a specific instruction, whic
 * Creation and management of new processes.
 * Network connections also require system calls. This includes sending and receiving packets.
 * Access to hardware devices such as a printer, scanner, etc. requires a system call.
+
+# User Mode vs. Kernel Mode
+## User Mode
+User mode is a restricted operating state in a computer where applications run with limited privileges to ensure system stability and security. Programs in user mode cannot access hardware or critical system resources directly. Instead, they must communicate with the operating system through system calls. This separation prevents applications from accidentally or maliciously disrupting the system.
+
+Advantages:
+* Stability: Prevents individual application crashes from affecting the entire system.
+* Easier Debugging: Isolated memory space makes errors easier to identify.
+
+Disadvantages:
+* Performance Overhead: Communication with the kernel for resource access introduces delays.
+* Limited Access: Restricted direct hardware interaction.
+
+##Kernel Mode
+Kernel mode is an unrestricted operating state where the operating system has full control over the hardware and system resources. It allows direct hardware access and performs critical tasks such as memory management, process scheduling, and hardware control. The CPU operates in kernel mode during these tasks to execute privileged instructions.
+
+Advantages:
+* Direct Hardware Access: Faster and more efficient system operations.
+* Complete Control: Enables the OS to manage resources and processes seamlessly.
+
+Disadvantages:
+* Increased Risk: Bugs or errors can cause system-wide crashes.
+* Complex Debugging: Shared memory makes it harder to isolate issues.
+
+<html>
+<body>
+<!--StartFragment-->
+Criteria | User Mode | Kernel Mode
+-- | -- | --
+Access to Resources | Indirect access via system calls. | Direct and unrestricted access to all system resources.
+Interruptions | A single process failure does not affect the system. | A failure can crash the entire system.
+Privileges | Applications have limited privileges. | Full privileges for operating system tasks.
+Memory References | Can only reference user-allocated memory. | Can reference all memory areas, including user and kernel spaces.
+Virtual Address Space | Each process gets its own isolated address space. | All processes share a single address space.
+Restrictions | Cannot directly access hardware or kernel programs. | No restrictions; can access hardware and all system functions.
+Mode Bit Value | 1 (indicates restricted mode). | 0 (indicates privileged mode).
+Functionality | Requires APIs to interact with system resources or execute instructions. | Can execute instructions and directly control hardware.
+System Stability | Stable; failures are recoverable by restarting processes. | Unstable if an error occurs; may require a system reboot.
+Debugging Complexity | Easier due to isolated memory and limited privileges. | More complex because all memory is accessible and issues affect the system.
+Alternative Names | Unprivileged Mode, Restricted Mode, Slave Mode. | Privileged Mode, Master Mode, System Mode.
+Use Case | Runs standard applications (e.g., web browsers, text editors). | Executes core operating system functions (e.g., device drivers, schedulers).
+
+<!--EndFragment-->
+</body>
+</html>
