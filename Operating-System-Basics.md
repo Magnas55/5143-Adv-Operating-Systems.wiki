@@ -45,24 +45,17 @@ Disadvantages:
 * Increased Risk: Bugs or errors can cause system-wide crashes.
 * Complex Debugging: Shared memory makes it harder to isolate issues.
 
-<html>
-<body>
-<!--StartFragment-->
-Criteria | User Mode | Kernel Mode
--- | -- | --
-Access to Resources | Indirect access via system calls. | Direct and unrestricted access to all system resources.
-Interruptions | A single process failure does not affect the system. | A failure can crash the entire system.
-Privileges | Applications have limited privileges. | Full privileges for operating system tasks.
-Memory References | Can only reference user-allocated memory. | Can reference all memory areas, including user and kernel spaces.
-Virtual Address Space | Each process gets its own isolated address space. | All processes share a single address space.
-Restrictions | Cannot directly access hardware or kernel programs. | No restrictions; can access hardware and all system functions.
-Mode Bit Value | 1 (indicates restricted mode). | 0 (indicates privileged mode).
-Functionality | Requires APIs to interact with system resources or execute instructions. | Can execute instructions and directly control hardware.
-System Stability | Stable; failures are recoverable by restarting processes. | Unstable if an error occurs; may require a system reboot.
-Debugging Complexity | Easier due to isolated memory and limited privileges. | More complex because all memory is accessible and issues affect the system.
-Alternative Names | Unprivileged Mode, Restricted Mode, Slave Mode. | Privileged Mode, Master Mode, System Mode.
-Use Case | Runs standard applications (e.g., web browsers, text editors). | Executes core operating system functions (e.g., device drivers, schedulers).
-
-<!--EndFragment-->
-</body>
-</html>
+| **Criteria**              | **User Mode**                                                                 | **Kernel Mode**                                                             |
+|---------------------------|------------------------------------------------------------------------------|-----------------------------------------------------------------------------|
+| **Access to Resources**    | Indirect access via system calls.                                            | Direct and unrestricted access to all system resources.                    |
+| **Interruptions**          | A single process failure does not affect the system.                         | A failure can crash the entire system.                                     |
+| **Privileges**             | Applications have limited privileges.                                        | Full privileges for operating system tasks.                                |
+| **Memory References**      | Can only reference user-allocated memory.                                    | Can reference all memory areas, including user and kernel spaces.          |
+| **Virtual Address Space**  | Each process gets its own isolated address space.                            | All processes share a single address space.                                |
+| **Restrictions**           | Cannot directly access hardware or kernel programs.                         | No restrictions; can access hardware and all system functions.             |
+| **Mode Bit Value**         | 1 (indicates restricted mode).                                               | 0 (indicates privileged mode).                                             |
+| **Functionality**          | Requires APIs to interact with system resources or execute instructions.     | Can execute instructions and directly control hardware.                    |
+| **System Stability**       | Stable; failures are recoverable by restarting processes.                    | Unstable if an error occurs; may require a system reboot.                  |
+| **Debugging Complexity**   | Easier due to isolated memory and limited privileges.                        | More complex because all memory is accessible and issues affect the system.|
+| **Alternative Names**      | Unprivileged Mode, Restricted Mode, Slave Mode.                              | Privileged Mode, Master Mode, System Mode.                                 |
+| **Use Case**               | Runs standard applications (e.g., web browsers, text editors).               | Executes core operating system functions (e.g., device drivers, schedulers).|
