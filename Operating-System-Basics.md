@@ -45,6 +45,9 @@ Disadvantages:
 * Increased Risk: Bugs or errors can cause system-wide crashes.
 * Complex Debugging: Shared memory makes it harder to isolate issues.
 
+
+![User Mode and Kernel Mode](https://www.tutorialspoint.com/assets/questions/media/11194/User%20Mode%20vs%20Kernel%20Mode.PNG)
+
 ## User Mode vs. Kernel Mode
 | **Criteria**              | **User Mode**                                                                 | **Kernel Mode**                                                             |
 |---------------------------|------------------------------------------------------------------------------|-----------------------------------------------------------------------------|
