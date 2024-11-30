@@ -63,3 +63,134 @@ Disadvantages:
 | **Debugging Complexity**   | Easier due to isolated memory and limited privileges.                        | More complex because all memory is accessible and issues affect the system.|
 | **Alternative Names**      | Unprivileged Mode, Restricted Mode, Slave Mode.                              | Privileged Mode, Master Mode, System Mode.                                 |
 | **Use Case**               | Runs standard applications (e.g., web browsers, text editors).               | Executes core operating system functions (e.g., device drivers, schedulers).|
+
+
+# Bootstraping/Boot Process
+The boot process, often referred to as bootstrapping, is the sequence of steps the computer performs when powered on or restarted to load the operating system (OS) into the memory and prepare the system for use. It ensures the transition from hardware initialization to a fully operational system.
+
+The bootstrapping process does not require any outside input to start. Any software can be loaded as required by the operating system rather than automatically loading all the software.
+
+The bootstrapping process is performed as a chain i.e. at each stage, it is the responsibility of the simpler and smaller program to load and execute the much more complicated and larger program. This means that the computer system improves in increments by itself.
+
+## Steps in the Boot Process
+1. Power On and Initialization:
+When the computer is powered on, the BIOS/UEFI (Basic Input/Output System or Unified Extensible Firmware Interface) initializes.
+It performs the Power-On Self-Test (POST) to check hardware components like RAM, CPU, and storage devices.
+
+2. Boot Loader Execution:
+After POST, the BIOS/UEFI searches for a bootable device (e.g., hard disk, SSD, USB, network) based on the configured boot priority.
+The Master Boot Record (MBR) or GUID Partition Table (GPT) is located, which contains the bootloader.
+
+3. Loading the Bootloader:
+The bootloader (e.g., GRUB for Linux, Bootmgr for Windows) is loaded into memory.
+The bootloader's role is to load the kernel of the operating system.
+
+4. Kernel Loading:
+The operating system kernel is loaded into the main memory (RAM).
+The kernel initializes essential system components, such as memory management, device drivers, and system processes.
+
+5. System Initialization:
+The kernel transfers control to the init system (e.g., init, systemd, or launchd), which starts user-level processes and services.
+The operating system prepares the user environment, mounts file systems, and sets up necessary daemons and background services.
+
+6. User Login:
+Finally, the system displays a login prompt (CLI or GUI), enabling the user to interact with the operating system.
+
+![Bootstrap Process](https://www.tutorialspoint.com/assets/questions/media/11714/Bootstrap%20Program.PNG)
+
+
+# Operating Systems
+## Batch Systems
+Batch systems process jobs in groups (batches) without any user interaction during execution. The user submits jobs (programs and data) to a central place, and the system processes them sequentially. These systems are designed for repetitive, high-volume tasks where input and output requirements are predefined.
+
+* Example:
+> Payroll Processing: Companies process employee salaries by running a batch of data at the end of a pay period.
+> Banking Transactions: Interest calculations for thousands of accounts are processed in a batch overnight.
+
+* Key Point:
+> There is no user involvement once jobs are submitted.
+> It is efficient for tasks that don’t require real-time processing, such as large-scale data entry, reporting, or file conversions.
+
+* Advantages:
+> Efficient handling of large volumes of repetitive tasks.
+> Can run jobs without needing user intervention, saving time.
+
+* Disadvantages:
+> Slow turnaround as jobs must wait for their turn in the queue.
+> Debugging errors is harder because there’s no interaction during execution.
+
+## Time-Sharing Systems
+Time-sharing systems allow multiple users to share the computing resources simultaneously. The operating system switches between tasks so quickly that each user feels like they have exclusive access to the system. These systems are designed for interactive use, enabling real-time communication between users and the system.
+
+* Example:
+> Servers hosting multiple users on a shared platform, such as a university mainframe where students run programs.
+> Online booking systems where multiple users make reservations simultaneously.
+
+* Key Point:
+> Efficiently allocates CPU time to multiple users by quickly switching between processes.
+> Users get an interactive experience, ideal for multitasking environments.
+
+* Advantages:
+> Enables multiple users to work on the system concurrently.
+> Improves resource utilization by allocating unused resources dynamically.
+
+* Disadvantages:
+> Can be slower if too many users demand resources at the same time.
+> Security risks if resource sharing is not properly managed.
+
+## Real-Time Operating Systems (RTOS)
+Real-time operating systems are designed to process tasks within a strict time limit, making them essential for applications where timing is critical. These systems prioritize tasks to meet deadlines consistently, ensuring reliability.
+
+* Example:
+> Airbag systems in vehicles that must deploy instantly during a collision.
+> Medical devices like pacemakers or heart monitors that require real-time data processing.
+
+* Key Point:
+> Delivers predictable responses for time-sensitive tasks.
+> Used in environments where delays could lead to failures or harm.
+
+* Advantages:
+> Highly reliable with consistent performance under time constraints.
+> Ensures real-time execution for critical applications.
+
+* Disadvantages:
+> Limited multitasking capabilities due to prioritization.
+> Expensive to develop and maintain due to the need for precision.
+
+## Distributed Operating Systems
+Distributed operating systems manage a group of independent computers connected by a network, making them appear as a single system to users. Tasks are distributed among multiple machines to maximize efficiency and resource utilization.
+
+* Example:
+> Cloud storage services like Google Drive or Dropbox.
+> Distributed databases like Apache Cassandra or Hadoop.
+
+* Key Point:
+> Enables resource sharing and parallel task execution across multiple systems.
+> Designed for scalability and fault tolerance in networked environments.
+
+* Advantages:
+> Increases reliability as tasks are distributed; if one machine fails, others take over.
+> Improves performance by leveraging the power of multiple systems.
+
+* Disadvantages:
+> Complex to design and maintain due to synchronization and communication between systems.
+> Network dependency can lead to bottlenecks if connectivity is disrupted.
+
+## Embedded Systems
+Embedded systems are specialized operating systems designed to perform specific tasks within a device. These systems are optimized for limited hardware resources and are typically built into devices for seamless operation.
+
+* Example:
+> Washing machines that use embedded systems for controlling wash cycles.
+> ATMs that use an OS for transaction processing and hardware control.
+
+* Key Point:
+> Tailored for specific hardware and functionality.
+> Operates autonomously, often with minimal user intervention.
+
+* Advantages:
+> Highly efficient and optimized for the device it controls.
+> Reliable for single-purpose tasks with minimal errors.
+
+* Disadvantages:
+> Difficult to update or reprogram once deployed.
+> Limited flexibility as they are designed for specific tasks.
