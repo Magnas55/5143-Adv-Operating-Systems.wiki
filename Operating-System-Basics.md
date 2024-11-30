@@ -104,93 +104,93 @@ Finally, the system displays a login prompt (CLI or GUI), enabling the user to i
 Batch systems process jobs in groups (batches) without any user interaction during execution. The user submits jobs (programs and data) to a central place, and the system processes them sequentially. These systems are designed for repetitive, high-volume tasks where input and output requirements are predefined.
 
 * Example:
-> Payroll Processing: Companies process employee salaries by running a batch of data at the end of a pay period.
-> Banking Transactions: Interest calculations for thousands of accounts are processed in a batch overnight.
+> * Payroll Processing: Companies process employee salaries by running a batch of data at the end of a pay period.
+> * Banking Transactions: Interest calculations for thousands of accounts are processed in a batch overnight.
 
 * Key Point:
-> There is no user involvement once jobs are submitted.
-> It is efficient for tasks that don’t require real-time processing, such as large-scale data entry, reporting, or file conversions.
+> * There is no user involvement once jobs are submitted.
+> * It is efficient for tasks that don’t require real-time processing, such as large-scale data entry, reporting, or file conversions.
 
 * Advantages:
-> Efficient handling of large volumes of repetitive tasks.
-> Can run jobs without needing user intervention, saving time.
+> * Efficient handling of large volumes of repetitive tasks.
+> * Can run jobs without needing user intervention, saving time.
 
 * Disadvantages:
-> Slow turnaround as jobs must wait for their turn in the queue.
-> Debugging errors is harder because there’s no interaction during execution.
+> * Slow turnaround as jobs must wait for their turn in the queue.
+> * Debugging errors is harder because there’s no interaction during execution.
 
 ## Time-Sharing Systems
 Time-sharing systems allow multiple users to share the computing resources simultaneously. The operating system switches between tasks so quickly that each user feels like they have exclusive access to the system. These systems are designed for interactive use, enabling real-time communication between users and the system.
 
 * Example:
-> Servers hosting multiple users on a shared platform, such as a university mainframe where students run programs.
-> Online booking systems where multiple users make reservations simultaneously.
+> * Servers hosting multiple users on a shared platform, such as a university mainframe where students run programs.
+> * Online booking systems where multiple users make reservations simultaneously.
 
 * Key Point:
-> Efficiently allocates CPU time to multiple users by quickly switching between processes.
-> Users get an interactive experience, ideal for multitasking environments.
+> * Efficiently allocates CPU time to multiple users by quickly switching between processes.
+> * Users get an interactive experience, ideal for multitasking environments.
 
 * Advantages:
-> Enables multiple users to work on the system concurrently.
-> Improves resource utilization by allocating unused resources dynamically.
+> * Enables multiple users to work on the system concurrently.
+> * Improves resource utilization by allocating unused resources dynamically.
 
 * Disadvantages:
-> Can be slower if too many users demand resources at the same time.
-> Security risks if resource sharing is not properly managed.
+> * Can be slower if too many users demand resources at the same time.
+> * Security risks if resource sharing is not properly managed.
 
 ## Real-Time Operating Systems (RTOS)
 Real-time operating systems are designed to process tasks within a strict time limit, making them essential for applications where timing is critical. These systems prioritize tasks to meet deadlines consistently, ensuring reliability.
 
 * Example:
-> Airbag systems in vehicles that must deploy instantly during a collision.
-> Medical devices like pacemakers or heart monitors that require real-time data processing.
+> * Airbag systems in vehicles that must deploy instantly during a collision.
+> * Medical devices like pacemakers or heart monitors that require real-time data processing.
 
 * Key Point:
-> Delivers predictable responses for time-sensitive tasks.
-> Used in environments where delays could lead to failures or harm.
+> * Delivers predictable responses for time-sensitive tasks.
+> * Used in environments where delays could lead to failures or harm.
 
 * Advantages:
-> Highly reliable with consistent performance under time constraints.
-> Ensures real-time execution for critical applications.
+> * Highly reliable with consistent performance under time constraints.
+> * Ensures real-time execution for critical applications.
 
 * Disadvantages:
-> Limited multitasking capabilities due to prioritization.
-> Expensive to develop and maintain due to the need for precision.
+> * Limited multitasking capabilities due to prioritization.
+> * Expensive to develop and maintain due to the need for precision.
 
 ## Distributed Operating Systems
 Distributed operating systems manage a group of independent computers connected by a network, making them appear as a single system to users. Tasks are distributed among multiple machines to maximize efficiency and resource utilization.
 
 * Example:
-> Cloud storage services like Google Drive or Dropbox.
-> Distributed databases like Apache Cassandra or Hadoop.
+> * Cloud storage services like Google Drive or Dropbox.
+> * Distributed databases like Apache Cassandra or Hadoop.
 
 * Key Point:
-> Enables resource sharing and parallel task execution across multiple systems.
-> Designed for scalability and fault tolerance in networked environments.
+> * Enables resource sharing and parallel task execution across multiple systems.
+> * Designed for scalability and fault tolerance in networked environments.
 
 * Advantages:
-> Increases reliability as tasks are distributed; if one machine fails, others take over.
-> Improves performance by leveraging the power of multiple systems.
+> * Increases reliability as tasks are distributed; if one machine fails, others take over.
+> * Improves performance by leveraging the power of multiple systems.
 
 * Disadvantages:
-> Complex to design and maintain due to synchronization and communication between systems.
-> Network dependency can lead to bottlenecks if connectivity is disrupted.
+> * Complex to design and maintain due to synchronization and communication between systems.
+> * Network dependency can lead to bottlenecks if connectivity is disrupted.
 
 ## Embedded Systems
 Embedded systems are specialized operating systems designed to perform specific tasks within a device. These systems are optimized for limited hardware resources and are typically built into devices for seamless operation.
 
 * Example:
-> Washing machines that use embedded systems for controlling wash cycles.
-> ATMs that use an OS for transaction processing and hardware control.
+> * Washing machines that use embedded systems for controlling wash cycles.
+> * ATMs that use an OS for transaction processing and hardware control.
 
 * Key Point:
-> Tailored for specific hardware and functionality.
-> Operates autonomously, often with minimal user intervention.
+> * Tailored for specific hardware and functionality.
+> * Operates autonomously, often with minimal user intervention.
 
 * Advantages:
-> Highly efficient and optimized for the device it controls.
-> Reliable for single-purpose tasks with minimal errors.
+> * Highly efficient and optimized for the device it controls.
+> * Reliable for single-purpose tasks with minimal errors.
 
 * Disadvantages:
-> Difficult to update or reprogram once deployed.
-> Limited flexibility as they are designed for specific tasks.
+> * Difficult to update or reprogram once deployed.
+> * Limited flexibility as they are designed for specific tasks.
