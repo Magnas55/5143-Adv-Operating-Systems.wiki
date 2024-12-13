@@ -1,3 +1,3 @@
 # Group Members
-Sangam Lamichhane
-Serwes Bhatta
+* Sangam Lamichhane
+* Serwes Bhatta
